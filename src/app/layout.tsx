@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { geistMono, geistSans } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://marcusgeorgievski.com"),
@@ -34,9 +35,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`antialiased`}>
-        <main className="w-full flex-1 px-6 pt-14 pb-6 md:pb-10 md:px-10">
-          <div className="max-w-xl mx-auto flex flex-col gap-20 pb-24">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+      >
+        <main className="flex min-h-svh w-full flex-col justify-center px-6 py-16 md:px-10">
+          <div className="mx-auto flex w-full max-w-md flex-col gap-20">
             {children}
           </div>
         </main>

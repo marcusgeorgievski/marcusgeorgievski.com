@@ -1,134 +1,100 @@
 "use client";
-import {
-  ExclamationTriangleIcon,
-  GitHubLogoIcon,
-  LinkedInLogoIcon,
-} from "@radix-ui/react-icons";
-import Image from "next/image";
 import Link from "next/link";
 import { experiences } from "@/data/experience";
-import { HomeSection } from "@/components/home-section";
-import { ExperienceCard } from "@/components/experience-card";
-import { FloatingTOC } from "@/components/floating-toc";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/marcusgeorgievski" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/marcusgeorgievski" },
+];
 
 export default function HomePageContent() {
   return (
-    <>
-      <FloatingTOC />
-      <div className="flex flex-col gap-20">
-        <HomeHeader />
+    <article className="flex flex-col gap-14 text-sm">
+      <header>
+        <h1 className="text-[15px] font-medium tracking-tight text-foreground">
+          Marcus Georgievski
+        </h1>
+        <p className="text-muted-foreground">Software Engineer</p>
+      </header>
 
-        <HomeSection
-          id="about"
-          title="About"
-          className="space-y-5 text-base text-darker"
-        >
-          <AboutSection />
-        </HomeSection>
-
-        <HomeSection id="featured" title="Featured" className="space-y-3 text-darker">
-          <FeaturedSection />
-        </HomeSection>
-
-        <HomeSection
-          id="experience"
-          title="Experience"
-          className="space-y-10 text-darker"
-        >
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} {...experience} />
+      <CardSection label="Experience">
+        <ul className="space-y-4">
+          {experiences.map((e) => (
+            <li key={e.company} className="group">
+              <div className="flex items-baseline gap-3">
+                <Link
+                  href={e.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 font-medium text-foreground underline-offset-4 decoration-border hover:underline"
+                >
+                  {e.company}
+                </Link>
+                <span className="h-px flex-1 translate-y-[-3px] bg-border" />
+                <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                  {e.startDate}
+                  {e.endDate && ` – ${e.endDate}`}
+                </span>
+              </div>
+              <p className="text-muted-foreground">
+                {e.role}
+                <span className="text-muted-foreground/60">
+                  {" "}
+                  · {e.highlight.replace(/\.$/, "")}
+                </span>
+              </p>
+            </li>
           ))}
-        </HomeSection>
-      </div>
-    </>
-  );
-}
+        </ul>
+      </CardSection>
 
-function HomeHeader() {
-  return (
-    <header>
-      <h1 className="font-bold text-xl">Marcus Georgievski</h1>
-      <div className="flex items-center justify-between">
-        <h2 className="font-medium text-muted-foreground">
-          Software Developer
-        </h2>
-        <div className="flex items-center gap-4">
-          <Link
-            href={"https://github.com/marcusgeorgievski"}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Marcus Georgievski's GitHub profile"
-          >
-            <GitHubLogoIcon className="h-5 w-5 hover:scale-110 transition-all" />
-          </Link>
-          <Link
-            href={"https://www.linkedin.com/in/marcusgeorgievski"}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Marcus Georgievski's LinkedIn profile"
-          >
-            <LinkedInLogoIcon className="h-5 w-5 hover:scale-110 transition-all" />
-          </Link>
+      <CardSection label="Education">
+        <div>
+          <div className="flex items-baseline gap-3">
+            <span className="shrink-0 font-medium text-foreground">
+              University of Guelph
+            </span>
+            <span className="h-px flex-1 translate-y-[-3px] bg-border" />
+            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+              Apr 2027
+            </span>
+          </div>
+          <p className="text-muted-foreground">Computer Science</p>
         </div>
-      </div>
-    </header>
+      </CardSection>
+
+      <footer className="border-t pt-5 font-mono text-xs text-muted-foreground">
+        <nav className="flex gap-5">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </footer>
+    </article>
   );
 }
 
-function AboutSection() {
+function CardSection({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <>
-      <ul className="list-[square] pl-3.5">
-        <li>Computer Science @ University of Guelph (grad. 2027)</li>
-        <li>Prev Software Developer @ Dayforce</li>
-      </ul>
-
-      <p>
-        Backend development enjoyer, reading about distributed systems, playing
-        around with unix systems programming and cloud.
-      </p>
-    </>
-  );
-}
-
-function FeaturedSection() {
-  return (
-    <>
-      <Link
-        href={"https://texset.io"}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit TeXset.io"
-        className="group relative block h-44 rounded-xl overflow-hidden border border-border/50 hover:shadow-[0_0_30px_-5px] hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
-      >
-        <Image
-          src={"/banner.png"}
-          alt="texset.io"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </Link>
-
-      <div>
-        <Link
-          href={"https://texset.io"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline font-medium"
-        >
-          TeXset.io
-        </Link>
-      </div>
-
-      <p className="text-base">
-        Currently working on a community-driven platform for discovering and
-        sharing LaTeX templates, modernizing an outdated ecosystem with a
-        user-focused experience.
-      </p>
-
-      <p className="text-xs text-muted-foreground flex items-center gap-1">
-        <ExclamationTriangleIcon className="h-3" /> in development
-      </p>
-    </>
+    <section className="space-y-4">
+      <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground/80">
+        {label}
+      </h2>
+      {children}
+    </section>
   );
 }

@@ -6,7 +6,7 @@ export interface ExperienceCardProps {
   company: string;
   companyUrl: string;
   startDate: string;
-  endDate: string;
+  endDate?: string;
   highlight: string;
   description: string;
 }
@@ -36,7 +36,8 @@ export function ExperienceCard({
           </Link>
         </p>
         <p className="text-xs text-muted-foreground/90">
-          {startDate} &mdash; {endDate}
+          {startDate}
+          {endDate && <> &mdash; {endDate}</>}
         </p>
       </div>
 
