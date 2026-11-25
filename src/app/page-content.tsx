@@ -32,8 +32,11 @@ export default function HomePageContent() {
                 </Link>
                 <span className="h-px flex-1 translate-y-[-3px] bg-border" />
                 <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                  {e.startDate}
-                  {e.endDate && ` – ${e.endDate}`}
+                  {e.endDate ? (
+                    `${e.startDate} – ${e.endDate}`
+                  ) : (
+                    <span className="text-[#c2380f]">{e.startDate}</span>
+                  )}
                 </span>
               </div>
               <p className="text-muted-foreground">
