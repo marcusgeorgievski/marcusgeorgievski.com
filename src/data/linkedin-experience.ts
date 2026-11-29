@@ -55,6 +55,6 @@ export const linkedInExperience: LinkedInRole[] = [
     type: "Internship",
     dates: "Jun 2024 - Aug 2024 · 3 mos",
     location: "Toronto, Ontario, Canada",
-    logo: "/seneca.svg",
+    logo: "/seneca.png",
   },
 ];
