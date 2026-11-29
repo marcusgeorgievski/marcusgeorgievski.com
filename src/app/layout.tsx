@@ -2,29 +2,26 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { geistMono, geistSans } from "@/lib/fonts";
 
+const description =
+  "Software Engineer. Incoming at Mastercard, Computer Science at the University of Guelph.";
+
+// The preview image comes from ./opengraph-image.tsx
 export const metadata: Metadata = {
   metadataBase: new URL("https://marcusgeorgievski.com"),
   title: "Marcus Georgievski",
-  description: "Personal site",
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Marcus Georgievski",
-    description: "Personal site",
+    description,
     url: "https://marcusgeorgievski.com",
-    siteName: "My Site",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "My Site",
-      },
-    ],
+    siteName: "Marcus Georgievski",
     type: "website",
   },
   twitter: {
+    card: "summary_large_image",
     title: "Marcus Georgievski",
-    description: "Personal site",
-    images: ["/og.png"],
+    description,
   },
 };
 

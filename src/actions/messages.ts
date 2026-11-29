@@ -2,26 +2,32 @@
 
 import { z } from "zod";
 import sql from "../lib/db";
-import { Message, messageSchema } from "@/lib/message";
+import { messageSchema } from "@/lib/message";
 
-export async function getMessages() {
-  try {
-    const results: Message[] =
-      await sql`SELECT * FROM "Message" ORDER BY "createdAt" ASC`;
-    return results;
-  } catch (error) {
-    console.error(error);
-    return [];
+// Server actions are public POST endpoints, so each one checks the same key
+// the page was unlocked with rather than trusting the caller.
+
+export async function deleteMessage(id: number, key: string) {
+  if (!process.env.MESSAGE_KEY || key !== process.env.MESSAGE_KEY) {
+    throw new Error("Unauthorized");
   }
-}
-
-export async function deleteMessage(id: number) {
   const results = await sql`DELETE FROM "Message" WHERE id = ${id}`;
   return results;
 }
 
-export async function createMessage(values: z.infer<typeof messageSchema>) {
-  const { name, contact, message } = values;
+export async function createMessage(
+  values: z.infer<typeof messageSchema>,
+  key: string
+) {
+  if (!process.env.MESSAGES_KEY || key !== process.env.MESSAGES_KEY) {
+    return { error: "Something went wrong!" };
+  }
+
+  const parsed = messageSchema.safeParse(values);
+  if (!parsed.success) {
+    return { error: "Something went wrong!" };
+  }
+  const { name, contact, message } = parsed.data;
 
   try {
     await sql`INSERT INTO "Message" (name, contact, body) VALUES (${name}, ${contact}, ${message})`;

@@ -6,45 +6,43 @@ export interface LinkedInRole {
   location: string;
   note?: string;
   logo?: string;
-  present?: boolean;
+  incoming?: boolean;
+  logoScale?: number;
 }
 
 export const linkedInExperience: LinkedInRole[] = [
   {
-    title: "Software Engineer (Incoming 2027)",
+    title: "Software Engineer",
     company: "Mastercard",
     type: "Permanent Full-time",
-    dates: "2026 – Present",
+    dates: "Starting Aug 2027",
     location: "Vancouver, British Columbia, Canada",
     note: "Financial Crime Detection",
-    logo: "/mastercard.svg",
-    present: true,
+    logo: "/mastercard.jpg",
+    incoming: true,
   },
   {
     title: "Software Engineer",
     company: "Enedym Inc.",
+    note: "Knowledge Base Management Platform",
     type: "Internship",
     dates: "May 2026 - Aug 2026 · 4 mos",
     location: "Hamilton, Ontario, Canada",
-  },
-  {
-    title: "Coach, Match Official",
-    company: "Markham Soccer Club",
-    dates: "Nov 2015 - Nov 2025 · 10 yrs 1 mo",
-    location: "Markham, Ontario, Canada",
+    logo: "/enedym.jpg",
   },
   {
     title: "Software Engineer",
     company: "Dayforce",
+    note: "Developer Experience Engineering",
     type: "Internship",
     dates: "Jan 2025 - Aug 2025 · 8 mos",
     location: "Toronto, Ontario, Canada",
-    note: "DevX",
     logo: "/dayforce.jpg",
   },
   {
     title: "Software Engineer",
     company: "KORE Solutions",
+    note: "Internal Shareholders Platform",
     type: "Internship",
     dates: "Sep 2024 - Dec 2024 · 4 mos",
     location: "Toronto, Ontario, Canada",
@@ -53,6 +51,7 @@ export const linkedInExperience: LinkedInRole[] = [
   {
     title: "Full-stack Developer",
     company: "Seneca Polytechnic",
+    note: "Research Software",
     type: "Internship",
     dates: "Jun 2024 - Aug 2024 · 3 mos",
     location: "Toronto, Ontario, Canada",

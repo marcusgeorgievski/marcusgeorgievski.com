@@ -4,30 +4,15 @@ import { Button } from "../ui/button";
 import { scrollTo } from "@/lib/utils";
 import { ArrowDownIcon, HeartFilledIcon } from "@radix-ui/react-icons";
 
-type MsgButtonProps = {
-  m?: string;
-  messagesKey?: string;
-  buttonText?: string;
-};
-
-export default function MsgButton({
-  m,
-  messagesKey,
-  buttonText,
-}: MsgButtonProps) {
-  console.log(process.env.NEXT_PUBLIC_MESSAGES_KEY);
+export default function MsgButton({ buttonText }: { buttonText?: string }) {
   return (
-    <>
-      {m === messagesKey && (
-        <Button
-          onClick={() => scrollTo("message", true)}
-          className="flex items-center gap-2  transition-colors bg-indigo-300 text-indigo-900"
-        >
-          <HeartFilledIcon />
-          {buttonText}
-          <ArrowDownIcon />
-        </Button>
-      )}
-    </>
+    <Button
+      onClick={() => scrollTo("message", true)}
+      className="flex items-center gap-2  transition-colors bg-indigo-300 text-indigo-900"
+    >
+      <HeartFilledIcon />
+      {buttonText}
+      <ArrowDownIcon />
+    </Button>
   );
 }

@@ -9,7 +9,7 @@ import { cn } from "../../lib/utils";
 import { createMessage } from "@/actions/messages";
 // import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { Button } from "../ui/button";
 import {
   FormField,
@@ -27,7 +27,9 @@ import { toast } from "sonner";
 import { TextAlignLeftIcon } from "@radix-ui/react-icons";
 import { Separator } from "@radix-ui/react-separator";
 
-export default function MessageForm() {
+const NAME_KEY = "message-name";
+
+export default function MessageForm({ formKey }: { formKey: string }) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -40,9 +42,17 @@ export default function MessageForm() {
     },
   });
 
+  // remember the sender's name between visits
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(NAME_KEY);
+      if (saved) form.setValue("name", saved);
+    } catch {}
+  }, [form]);
+
   function onSubmit(values: z.infer<typeof messageSchema>) {
     startTransition(async () => {
-      createMessage(values).then((res) => {
+      createMessage(values, formKey).then((res) => {
         if (res?.error) {
           toast.error("Error. Something went wrong :(");
           return;
@@ -51,6 +61,9 @@ export default function MessageForm() {
           description: res?.description || "Thanks " + values.name + "!",
         });
         form.resetField("message");
+        try {
+          localStorage.setItem(NAME_KEY, values.name);
+        } catch {}
       });
       router.refresh();
     });

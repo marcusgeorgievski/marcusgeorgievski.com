@@ -1,6 +1,8 @@
-"use client";
 import Link from "next/link";
-import { LinkedInExperience } from "@/components/linkedin-experience";
+import {
+  LinkedInEducation,
+  LinkedInExperience,
+} from "@/components/linkedin-experience";
 
 const links = [
   { label: "GitHub", href: "https://github.com/marcusgeorgievski" },
@@ -11,31 +13,11 @@ export default function HomePageContent() {
   return (
     <article className="flex flex-col gap-14 text-sm">
       <header>
-        <h1 className="text-[15px] font-medium tracking-tight text-foreground">
+        <h1 className="text-[17px] font-medium tracking-tight text-foreground">
           Marcus Georgievski
         </h1>
         <p className="text-muted-foreground">Software Engineer</p>
-      </header>
-
-      <LinkedInExperience />
-
-      <CardSection label="Education">
-        <div>
-          <div className="flex items-baseline gap-3">
-            <span className="shrink-0 font-medium text-foreground">
-              University of Guelph
-            </span>
-            <span className="h-px flex-1 translate-y-[-3px] bg-border" />
-            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-              Apr 2027
-            </span>
-          </div>
-          <p className="text-muted-foreground">Computer Science</p>
-        </div>
-      </CardSection>
-
-      <footer className="border-t pt-5 font-mono text-xs text-muted-foreground">
-        <nav className="flex gap-5">
+        <nav className="mt-2 flex gap-4 font-mono text-xs">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -48,7 +30,15 @@ export default function HomePageContent() {
             </Link>
           ))}
         </nav>
-      </footer>
+      </header>
+
+      <CardSection label="Experience">
+        <LinkedInExperience />
+      </CardSection>
+
+      <CardSection label="Education">
+        <LinkedInEducation />
+      </CardSection>
     </article>
   );
 }

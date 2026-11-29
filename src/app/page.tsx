@@ -1,32 +1,31 @@
-import MsgButton from "@/components/core/msg-button";
 import HomePageContent from "./page-content";
-import MessageSection from "@/components/messages/message-section";
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ foo?: string; m?: string }>;
-}) {
-  const { foo, m } = await searchParams;
-  const messagesKey = process.env.MESSAGES_KEY;
-  const buttonText = process.env.BUTTON;
-  const btnProps = {
-    m: m || undefined,
-    messagesKey: messagesKey || undefined,
-    buttonText: buttonText || undefined,
-  };
+export const dynamic = "force-static";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Marcus Georgievski",
+  url: "https://marcusgeorgievski.com",
+  jobTitle: "Software Engineer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Guelph",
+  },
+  sameAs: [
+    "https://github.com/marcusgeorgievski",
+    "https://www.linkedin.com/in/marcusgeorgievski",
+  ],
+};
+
+export default function HomePage() {
   return (
-    <div className="space-y-16">
-      {m === process.env.MESSAGES_KEY && (
-        <div>
-          <MsgButton {...btnProps} />
-        </div>
-      )}
-
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <HomePageContent />
-
-      <MessageSection foo={foo} m={m} />
-    </div>
+    </>
   );
 }
