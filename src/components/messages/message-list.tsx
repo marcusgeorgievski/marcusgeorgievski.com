@@ -2,7 +2,6 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import moment from "moment-timezone";
 import { deleteMessage } from "@/actions/messages";
 import { useTransition } from "react";
 import { Message, MESSAGE_LIMITS } from "@/lib/message";
@@ -21,6 +20,24 @@ interface MessageListProps {
   limit: number | null;
   oldestFirst: boolean;
   listKey: string;
+}
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  month: "short",
+  day: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: true,
+});
+
+// e.g. "Nov 18 2026 - 03:04 PM" (Eastern time)
+function formatDate(date: string | Date) {
+  const p = Object.fromEntries(
+    dateFormat.formatToParts(new Date(date)).map((x) => [x.type, x.value])
+  );
+  return `${p.month} ${p.day} ${p.year} - ${p.hour}:${p.minute} ${p.dayPeriod}`;
 }
 
 export default function MessageList({
@@ -119,9 +136,7 @@ export default function MessageList({
             } mt-8 gap-10`}
           >
             {messages.map((message) => {
-              const date = moment(message.createdAt)
-                .tz("America/New_York")
-                .format("MMM DD YYYY - hh:mm A");
+              const date = formatDate(message.createdAt);
 
               return (
                 <div key={message.id} className="relative border-l-2 pl-2">
