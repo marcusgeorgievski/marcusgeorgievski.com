@@ -1,13 +1,9 @@
 import { z } from "zod";
 
 export const messageSchema = z.object({
-  name: z.string().min(1, {
-    message: "Name required",
-  }),
+  name: z.string().min(1, { error: "Name required" }),
   contact: z.string(),
-  message: z.string().min(1, {
-    message: "Message required",
-  }),
+  message: z.string().min(1, { error: "Message required" }),
 });
 
 export interface Message {
