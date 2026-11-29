@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { experiences } from "@/data/experience";
+import { LinkedInExperience } from "@/components/linkedin-experience";
 
 const links = [
   { label: "GitHub", href: "https://github.com/marcusgeorgievski" },
@@ -17,39 +17,7 @@ export default function HomePageContent() {
         <p className="text-muted-foreground">Software Engineer</p>
       </header>
 
-      <CardSection label="Experience">
-        <ul className="space-y-4">
-          {experiences.map((e) => (
-            <li key={e.company} className="group">
-              <div className="flex items-baseline gap-3">
-                <Link
-                  href={e.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 font-medium text-foreground underline-offset-4 decoration-border hover:underline"
-                >
-                  {e.company}
-                </Link>
-                <span className="h-px flex-1 translate-y-[-3px] bg-border" />
-                <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                  {e.endDate ? (
-                    `${e.startDate} – ${e.endDate}`
-                  ) : (
-                    <span className="text-[#c2380f]">{e.startDate}</span>
-                  )}
-                </span>
-              </div>
-              <p className="text-muted-foreground">
-                {e.role}
-                <span className="text-muted-foreground/60">
-                  {" "}
-                  · {e.highlight.replace(/\.$/, "")}
-                </span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </CardSection>
+      <LinkedInExperience />
 
       <CardSection label="Education">
         <div>

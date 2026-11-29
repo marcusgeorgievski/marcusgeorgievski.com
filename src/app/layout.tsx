@@ -39,7 +39,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <main className="flex min-h-svh w-full flex-col justify-center px-6 py-16 md:px-10">
-          <div className="mx-auto flex w-full max-w-md flex-col gap-20">
+          <div className="mx-auto flex w-full max-w-xl flex-col gap-20">
             {children}
           </div>
         </main>
